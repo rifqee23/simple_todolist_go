@@ -1,0 +1,42 @@
+{{define "list"}}
+    <!doctype html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>List</title>
+    </head>
+    <body>
+    <h1>Daftar User</h1>
+    <ul>
+        {{range .}}
+            <li>
+                {{.ID}} -
+                {{.Title}} -
+                {{if eq .Complete false}}
+                    Belum
+                    <form action="/complete" method="post">
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <button type="submit">Complete</button>
+                    </form>
+                        {{else}}
+                    Sudah
+                {{end}}
+                <form action="/delete" method="post">
+                    <input type="hidden" name="id" value="{{.ID}}">
+                    <button type="submit">Delete</button>
+                </form>
+
+            </li>
+        {{end}}
+    </ul>
+    
+    <h2>Tambah User</h2>
+    <form action="/add" method="post">
+        <label>Todo:</label><br>
+        <input type="text" name="title"><br>
+        <button type="submit">Tambah</button>
+    </form>
+    </body>
+    </html>
+{{end}}

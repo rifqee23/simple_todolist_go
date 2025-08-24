@@ -1,18 +1,19 @@
 package main
 
 import (
-	"github.com/rifqee23/simple_todolist_go/web"
+	"github.com/rifqee23/simple_todolist_go/internal/handler"
+	"github.com/rifqee23/simple_todolist_go/internal/service"
 	"net/http"
 )
 
 func main() {
+	todoService := service.NewTodoService()
+	todoHandler := handler.NewTodoHandler(todoService)
 	mux := http.NewServeMux()
-	mux.HandleFunc("/", func(writer http.ResponseWriter, request *http.Request) {
-		err := web.Templates.ExecuteTemplate(writer, "hello.gohtml", "Hello dunia")
-		if err != nil {
-			panic(err)
-		}
-	})
+	mux.HandleFunc("/", todoHandler.ListTodo)
+	mux.HandleFunc("/add", todoHandler.AddTodo)
+	mux.HandleFunc("/complete", todoHandler.UpdateTodo)
+	mux.HandleFunc("/delete", todoHandler.DeleteTodo)
 
 	server := http.Server{
 		Addr:    "localhost:8080",
